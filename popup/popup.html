@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=400, initial-scale=1.0" />
+    <title>TimeBrow</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1 class="title">TimeBrow</h1>
+        <span class="mode-badge" id="modeBadge">WORK</span>
+      </header>
+
+      <div class="timer-section">
+        <div class="timer-ring">
+          <svg class="progress-ring" viewBox="0 0 200 200">
+            <circle class="progress-ring__bg" cx="100" cy="100" r="90" />
+            <circle
+              class="progress-ring__progress"
+              id="progressRing"
+              cx="100"
+              cy="100"
+              r="90"
+            />
+          </svg>
+          <div class="timer-display" id="timerDisplay">25:00</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-primary" id="startPauseBtn">
+          <span class="btn-icon" id="btnIcon">▶</span>
+          <span id="btnText">Start</span>
+        </button>
+        <button class="btn btn-secondary" id="resetBtn">
+          <span class="btn-icon">↺</span>
+          Reset
+        </button>
+      </div>
+
+      <div class="settings-section">
+        <button class="settings-toggle" id="settingsToggle">
+          <span>⚙ Settings</span>
+          <span class="chevron" id="chevron">▼</span>
+        </button>
+
+        <div class="settings-panel" id="settingsPanel">
+          <div class="setting-item">
+            <label for="workDuration">Work (minutes)</label>
+            <input
+              type="number"
+              id="workDuration"
+              min="1"
+              max="120"
+              value="25"
+            />
+          </div>
+          <div class="setting-item">
+            <label for="breakDuration">Break (minutes)</label>
+            <input
+              type="number"
+              id="breakDuration"
+              min="1"
+              max="60"
+              value="5"
+            />
+          </div>
+          <button class="btn btn-save" id="saveSettings">Save Settings</button>
+        </div>
+      </div>
+
+      <div class="session-info">
+        <span id="sessionCount">Session 1</span>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
